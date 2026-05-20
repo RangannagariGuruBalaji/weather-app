@@ -16,27 +16,43 @@ function App() {
             display: "flex",
             gap: "20px",
             padding: "20px",
-            backgroundColor: "black"
+            backgroundColor: "black",
+            justifyContent: "center"
           }}
         >
 
           <Link
             to="/"
-            style={{ color: "white", textDecoration: "none" }}
+            style={{
+              color: "white",
+              textDecoration: "none",
+              transition: "0.3s",
+              fontSize: "18px"
+            }}
           >
             Home
           </Link>
 
           <Link
             to="/about"
-            style={{ color: "white", textDecoration: "none" }}
+            style={{
+              color: "white",
+              textDecoration: "none",
+              transition: "0.3s",
+              fontSize: "18px"
+            }}
           >
             About
           </Link>
 
           <Link
             to="/contact"
-            style={{ color: "white", textDecoration: "none" }}
+            style={{
+              color: "white",
+              textDecoration: "none",
+              transition: "0.3s",
+              fontSize: "18px"
+            }}
           >
             Contact
           </Link>
@@ -52,6 +68,21 @@ function App() {
           <Route path="/contact" element={<Contact />} />
 
         </Routes>
+
+        <footer
+          style={{
+            backgroundColor: "black",
+            color: "white",
+            textAlign: "center",
+            padding: "15px"
+          }}
+        >
+
+          <p>
+            @Built with ReactJS by R Guru Balaji
+          </p>
+
+        </footer>
 
       </div>
 
