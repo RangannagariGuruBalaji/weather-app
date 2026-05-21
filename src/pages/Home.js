@@ -4,20 +4,76 @@ function Home() {
 
   const [city, setCity] = useState("");
   const [weather, setWeather] = useState(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+
+  const cities = [
+
+   // Hyderabad Areas
+"Gachibowli",
+"Kukatpally",
+"Madhapur",
+"Hitech City",
+"Kondapur",
+"Miyapur",
+"Ameerpet",
+"Begumpet",
+"Secunderabad",
+"Jubilee Hills",
+"Banjara Hills",
+"Manikonda",
+"Dilsukhnagar",
+"LB Nagar",
+"Uppal",
+"Mehdipatnam",
+"Tolichowki",
+"Shamshabad",
+"Charminar",
+"Abids",
+"Kompally",
+"Nagole",
+"Nallakunta",
+"Tarnaka",
+"ECIL",
+"KPHB",
+"Chandanagar",
+"Patancheru",
+"Attapur",
+"Narsingi",
+"Kothapet",
+"Somajiguda",
+"Masab Tank",
+"Moosapet",
+"SR Nagar",
+"Panjagutta",
+"Film Nagar",
+"Yousufguda",
+"Hafeezpet",
+"Alwal",
+"Boduppal",
+"Beeramguda",
+"Bachupally",
+"Pragathi Nagar",
+"Suchitra",
+"Malkajgiri",
+"Medchal",
+"Shamirpet",
+"Keesara",
+"Hayathnagar",
+"Vanasthalipuram"
+  ];
 
   const apiKey = "8b41f79be09d9f693d46e9a283546f97";
+
+  const filteredCities = cities.filter((item) =>
+    item.toLowerCase().includes(city.toLowerCase()) &&
+    city !== ""
+  );
 
   const getWeather = async () => {
 
     if (city.trim() === "") {
-      setError("Please enter city name");
-      setWeather(null);
       return;
     }
-
-    setLoading(true);
 
     try {
 
@@ -27,73 +83,143 @@ function Home() {
 
       const data = await response.json();
 
-      if (data.cod === 200) {
-        setWeather(data);
-        setError("");
-      } else {
-        setWeather(null);
-        setError("City not found. Check spelling.");
+      setWeather(data);
+
+      // Clear input after search
+      setCity("");
+
+    } catch (error) {
+
+      console.log(error);
+
+    }
+  };
+
+  const getCurrentLocationWeather = () => {
+
+    navigator.geolocation.getCurrentPosition(
+
+      async (position) => {
+
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        try {
+
+          const response = await fetch(
+            `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=${apiKey}&units=metric`
+          );
+
+          const data = await response.json();
+
+          setWeather(data);
+
+        } catch (error) {
+
+          console.log(error);
+
+        }
+
+      },
+
+      (error) => {
+        console.log(error);
+      },
+
+      {
+        enableHighAccuracy: true,
+        timeout: 5000,
+        maximumAge: 0
       }
 
-    } catch (err) {
-      setError("Something went wrong");
-    }
-
-    setLoading(false);
+    );
   };
 
   const getBackgroundColor = () => {
 
-    if (!weather) {
-      return "lightblue";
+    if (darkMode) {
+      return "linear-gradient(135deg, #141e30, #243b55)";
     }
 
-    const condition = weather.weather[0].main;
+    if (!weather || !weather.weather) {
+      return "linear-gradient(135deg, #74ebd5, #ACB6E5)";
+    }
+
+    const condition = weather?.weather?.[0]?.main;
 
     switch (condition) {
 
       case "Clear":
-        return "#4facfe";
+        return "linear-gradient(135deg, #4facfe, #00f2fe)";
 
       case "Clouds":
-        return "#bdc3c7";
+        return "linear-gradient(135deg, #d7d2cc, #304352)";
 
       case "Rain":
-        return "#616161";
+        return "linear-gradient(135deg, #616161, #9bc5c3)";
 
       case "Thunderstorm":
-        return "#2c3e50";
+        return "linear-gradient(135deg, #232526, #414345)";
 
       case "Snow":
-        return "#e6e9f0";
+        return "linear-gradient(135deg, #e6e9f0, #eef1f5)";
 
       default:
-        return "lightblue";
+        return "linear-gradient(135deg, #74ebd5, #ACB6E5)";
     }
   };
 
   return (
     <div
       style={{
-        backgroundColor: getBackgroundColor(),
-        minHeight: "90vh",
+        background: getBackgroundColor(),
+        minHeight: "100vh",
         padding: "30px",
-        paddingTop: "30px"
+        transition: "0.5s"
       }}
     >
 
       <div
         style={{
-          maxWidth: "400px",
+          maxWidth: "450px",
           margin: "auto",
-          backgroundColor: "white",
-          padding: "20px",
-          borderRadius: "10px",
-          textAlign: "center"
+          background: darkMode
+            ? "rgba(0, 0, 0, 0.4)"
+            : "rgba(255, 255, 255, 0.2)",
+          backdropFilter: "blur(12px)",
+          padding: "30px",
+          borderRadius: "20px",
+          textAlign: "center",
+          boxShadow: "0px 8px 25px rgba(0,0,0,0.2)"
         }}
       >
 
-        <h1>Weather App</h1>
+        <button
+          onClick={() => setDarkMode(!darkMode)}
+          style={{
+            padding: "10px 18px",
+            border: "none",
+            borderRadius: "8px",
+            marginBottom: "20px",
+            background: darkMode
+              ? "linear-gradient(135deg, #f7971e, #ffd200)"
+              : "linear-gradient(135deg, #141e30, #243b55)",
+            color: "white",
+            cursor: "pointer",
+            fontWeight: "bold"
+          }}
+        >
+          {darkMode ? "☀ Light Mode" : "🌙 Dark Mode"}
+        </button>
+
+        <h1
+          style={{
+            color: "white",
+            marginBottom: "20px"
+          }}
+        >
+          Weather App
+        </h1>
 
         <input
           type="text"
@@ -106,30 +232,98 @@ function Home() {
             }
           }}
           style={{
-            padding: "10px",
-            width: "80%",
-            marginBottom: "10px"
+            padding: "12px",
+            width: "85%",
+            borderRadius: "8px",
+            border: "none",
+            outline: "none",
+            fontSize: "16px"
           }}
         />
+
+        <div style={{ marginTop: "20px" }}>
+
+          {filteredCities.length > 0 && (
+            <div
+              style={{
+                background: "white",
+                color: "black",
+                width: "85%",
+                margin: "auto",
+                borderRadius: "8px",
+                marginTop: "5px",
+                textAlign: "left",
+                overflow: "hidden"
+              }}
+            >
+
+              {filteredCities.map((item, index) => (
+
+                <div
+                  key={index}
+                  onClick={() => {
+                    setCity(item);
+                  }}
+                  style={{
+                    padding: "10px",
+                    cursor: "pointer",
+                    borderBottom: "1px solid #ddd"
+                  }}
+                >
+                  🔍 {item}
+                </div>
+
+              ))}
+
+            </div>
+          )}
+
+        </div>
+
+        <button
+          onClick={getCurrentLocationWeather}
+          style={{
+            marginTop: "20px",
+            marginBottom: "15px",
+            padding: "10px 20px",
+            border: "none",
+            borderRadius: "8px",
+            background: "linear-gradient(135deg, #43cea2, #185a9d)",
+            color: "white",
+            cursor: "pointer",
+            fontWeight: "bold",
+            boxShadow: "0px 4px 10px rgba(0,0,0,0.2)"
+          }}
+        >
+          📍 Use My Location
+        </button>
 
         <br />
 
         <button
           onClick={getWeather}
           style={{
-            padding: "10px 20px",
-            cursor: "pointer"
+            padding: "12px 25px",
+            cursor: "pointer",
+            background: "linear-gradient(135deg, #ff9966, #ff5e62)",
+            color: "white",
+            border: "none",
+            borderRadius: "8px",
+            fontSize: "16px",
+            fontWeight: "bold",
+            boxShadow: "0px 4px 10px rgba(0,0,0,0.2)"
           }}
         >
           Search
         </button>
 
-        {loading && <p>Loading...</p>}
-
-        {error && <p>{error}</p>}
-
-        {weather && (
-          <div>
+        {weather && weather.weather && (
+          <div
+            style={{
+              marginTop: "20px",
+              color: "white"
+            }}
+          >
 
             <h2>{weather.name}</h2>
 
@@ -139,19 +333,19 @@ function Home() {
             />
 
             <p>
-              Weather: {weather.weather[0].description}
+              🌤 Weather: {weather.weather[0].description}
             </p>
 
             <p>
-              Temperature: {weather.main.temp}°C
+              🌡 Temperature: {weather.main.temp}°C
             </p>
 
             <p>
-              Humidity: {weather.main.humidity}%
+              💧 Humidity: {weather.main.humidity}%
             </p>
 
             <p>
-              Wind Speed: {weather.wind.speed} km/h
+              🌬 Wind Speed: {weather.wind.speed} km/h
             </p>
 
           </div>

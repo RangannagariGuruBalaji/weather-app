@@ -79,7 +79,7 @@ function App() {
         >
 
           <p>
-            @Built with ReactJS by R Guru Balaji
+          | @ Designed & Developed with ReactJS by R Guru Balaji |
           </p>
 
         </footer>

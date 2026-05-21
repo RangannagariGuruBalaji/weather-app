@@ -4,33 +4,51 @@ function About() {
     <div
       style={{
         minHeight: "100vh",
-        padding: "40px",
-        backgroundColor: "#f5f5f5",
-        textAlign: "center"
+        background: "linear-gradient(135deg, #667eea, #764ba2)",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "20px"
       }}
     >
 
-      <h1>About This Project</h1>
-
-      <p
+      <div
         style={{
-          maxWidth: "700px",
-          margin: "20px auto",
-          fontSize: "18px",
-          lineHeight: "30px"
+          background: "rgba(255,255,255,0.2)",
+          backdropFilter: "blur(12px)",
+          padding: "40px",
+          borderRadius: "20px",
+          color: "white",
+          textAlign: "center",
+          maxWidth: "600px",
+          boxShadow: "0px 8px 25px rgba(0,0,0,0.2)"
         }}
       >
-        This Weather App was built using ReactJS, JavaScript,
-        HTML, CSS, and OpenWeather API.
 
-        The application fetches real-time weather data
-        for different cities and displays temperature,
-        humidity, wind speed, and weather conditions.
+        <h1>About Weather App</h1>
 
-        It also includes responsive design,
-        dynamic backgrounds, React Router navigation,
-        and API integration.
-      </p>
+        <p
+          style={{
+            marginTop: "20px",
+            fontSize: "18px",
+            lineHeight: "1.8"
+          }}
+        >
+          This advanced React Weather Application provides
+          real-time weather information, current location weather,
+          auto suggestions, dark/light mode, and modern responsive UI.
+        </p>
+
+        <p
+          style={{
+            marginTop: "20px",
+            fontWeight: "bold"
+          }}
+        >
+          Designed & Developed with ReactJS by R. Guru Balaji
+        </p>
+
+      </div>
 
     </div>
   );
